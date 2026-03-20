@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Story Branch Mapper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div>
+          <p class="eyebrow">Narrative tool</p>
+          <h1>Story Branch Mapper</h1>
+        </div>
+      </div>
+
+      <section class="panel compact"> 
+        <h2>Projekt</h2>
+        <div class="field">
+          <label for="projectTitle">Projektnamn</label>
+          <input id="projectTitle" type="text" placeholder="Ex: Kingdom of Ash" />
+        </div>
+
+        <div class="field">
+          <label for="rootTitle">Start på storyn</label>
+          <input id="rootTitle" type="text" placeholder="Ex: Hjälten vaknar i ruinerna" />
+        </div>
+
+        <div class="field">
+          <label for="rootText">Beskrivning</label>
+          <textarea id="rootText" placeholder="Beskriv den första händelsen..."></textarea>
+        </div>
+
+        <div class="button-stack">
+          <button id="createRootBtn" class="btn btn-primary">Skapa startnod</button>
+          <button id="loadDemoBtn" class="btn btn-secondary">Ladda demo</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Vald nod</h2>
+        <div id="selectedNodeEmpty" class="muted-box">
+          Välj en nod i kartan för att lägga till nya val eller redigera den.
+        </div>
+
+        <div id="selectedNodePanel" class="hidden">
+          <div class="field">
+            <label for="nodeTitle">Titel</label>
+            <input id="nodeTitle" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="nodeText">Beskrivning</label>
+            <textarea id="nodeText"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="nodeType">Typ</label>
+            <select id="nodeType">
+              <option value="event">Händelse</option>
+              <option value="choice">Val</option>
+              <option value="outcome">Utfall</option>
+            </select>
+          </div>
+
+          <div class="button-stack">
+            <button id="saveNodeBtn" class="btn btn-primary">Spara ändringar</button>
+            <button id="deleteNodeBtn" class="btn btn-danger">Ta bort nod</button>
+          </div>
+
+          <hr />
+
+          <h3>Lägg till gren</h3>
+          <p class="small-text">
+            Varje nod kan ha max <strong>3</strong> direkta grenar.
+          </p>
+
+          <div class="field">
+            <label for="childTitle">Titel på ny gren</label>
+            <input id="childTitle" type="text" placeholder="Ex: Gå vänster" />
+          </div>
+
+          <div class="field">
+            <label for="childText">Beskrivning</label>
+            <textarea id="childText" placeholder="Vad händer i detta val/utfall?"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="childType">Typ på ny gren</label>
+            <select id="childType">
+              <option value="choice">Val</option>
+              <option value="outcome">Utfall</option>
+              <option value="event">Händelse</option>
+            </select>
+          </div>
+
+          <button id="addChildBtn" class="btn btn-secondary">Lägg till gren</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Navigering</h2>
+        <div class="button-stack">
+          <button id="fitViewBtn" class="btn btn-secondary">Centrera vy</button>
+          <button id="toggleCollapseAllBtn" class="btn btn-secondary">Fäll ihop / öppna alla</button>
+          <button id="exportBtn" class="btn btn-secondary">Exportera JSON</button>
+        </div>
+
+        <div class="hint-list">
+          <div>• Dra i bakgrunden för att flytta kartan</div>
+          <div>• Använd mushjulet horisontellt eller shift + scroll</div>
+          <div>• Fäll ihop grenar för att minska kaos</div>
+          <div>• Max 3 barn per nod</div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="topbar-menu">
+        <button id="saveProjectBtn">💾 Spara</button>
+        <button id="loadProjectBtn">📂 Ladda</button>
+        <button id="newProjectBtn">➕ Ny</button>
+        <button id="clearAllBtn">🗑 Radera allt</button>
+    </div>
+        <div>
+          <p class="eyebrow">Överblick över berättelsen</p>
+          <h2>Karta för storygrenar</h2>
+          <p class="topbar-subtext">
+            Bygg långa narrative chains utan att allt blir rörigt.
+          </p>
+        </div>
+
+        <div class="legend">
+          <span class="legend-pill event">Händelse</span>
+          <span class="legend-pill choice">Val</span>
+          <span class="legend-pill outcome">Utfall</span>
+        </div>
+      </header>
+
+      <section id="boardViewport" class="board-viewport">
+        <div id="boardCanvas" class="board-canvas">
+          <svg id="connections" class="connections"></svg>
+          <div id="nodesLayer" class="nodes-layer"></div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <h3>Ingen story än</h3>
+          <p>Skapa en startnod till vänster eller ladda demon för att börja.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
